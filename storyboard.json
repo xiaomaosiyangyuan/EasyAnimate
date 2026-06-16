@@ -1,0 +1,20 @@
+[
+  {
+    "scene": 1,
+    "prompt": "A cute cat walks into a sunny garden, looking around curiously, high quality, masterpiece, best quality, highres, ultra-detailed.",
+    "video_length": 49,
+    "seed": 42
+  },
+  {
+    "scene": 2,
+    "prompt": "The cat sits on the grass and cleans its paw with its tongue, warm sunlight, high quality, masterpiece, best quality, highres, ultra-detailed.",
+    "video_length": 49,
+    "seed": 43
+  },
+  {
+    "scene": 3,
+    "prompt": "The cat stands up and walks toward a flower, sniffing gently, high quality, masterpiece, best quality, highres, ultra-detailed.",
+    "video_length": 49,
+    "seed": 44
+  }
+]

@@ -390,5 +390,45 @@ For more details, please refer to [arxiv](https://arxiv.org/abs/2405.18991).
 - Open-Sora: https://github.com/hpcaitech/Open-Sora
 - Animatediff: https://github.com/guoyww/AnimateDiff
 
+# Custom Scripts (本项目新增)
+
+本项目在原 EasyAnimate 基础上新增以下工具：
+
+## 一键剧情视频生成
+
+### 使用方式
+```bash
+cd EasyAnimate
+PYTHONPATH="" python generate_from_story.py input/你的剧情.txt
+```
+
+### 功能
+- **自动分镜**：按空行拆分剧情，每镜 60~200 字自动合并
+- **帧间连贯**：每镜末尾帧自动保存到 `assets/`，下镜以此帧为参考图
+- **批量合成**：全部生成完毕后自动 ffmpeg concat 合并
+- **编码自适应**：自动识别 UTF-8/GBK 编码
+- **Assets 管理**：每镜首帧/末帧存入 `assets/`，支持手动微调
+
+### 文件结构
+```
+input/              # 放入 .txt 剧本
+  story.txt         # 或 storyboard.json 精确控制
+assets/             # 自动保存每镜首末帧（参考图）
+output/             # 生成结果
+  scene_001.mp4     # 单镜头文件
+  final_video.mp4   # 合成完整视频
+generate_from_story.py  # 主脚本
+predict_cat_walk.py     # 单镜测试脚本
+storyboard.json         # 手工分镜模板
+```
+
+### 环境要求
+- Python 3.12, CUDA 12.4 Driver
+- torch 2.4.0, diffusers 0.28.2, transformers 4.37.2
+- 详见 `EasyAnimate_DSW_A10_部署指南.md`
+
+## 部署指南
+详细安装步骤和环境修复记录见 `EasyAnimate_DSW_A10_部署指南.md`。
+
 # License
 This project is licensed under the [Apache License (Version 2.0)](https://github.com/modelscope/modelscope/blob/master/LICENSE).

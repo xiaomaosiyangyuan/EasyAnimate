@@ -62,7 +62,7 @@ if __name__ == '__main__':
     # -------------------------- #
     #  Step 2: update edition
     # -------------------------- #
-    diffusion_transformer_path = "models/Diffusion_Transformer/EasyAnimateV3-XL-2-512x512"
+    diffusion_transformer_path = "models/Diffusion_Transformer/EasyAnimateV3-XL-2-InP-512x512"
     outputs = post_diffusion_transformer(diffusion_transformer_path)
     print('Output update edition: ', outputs)
 

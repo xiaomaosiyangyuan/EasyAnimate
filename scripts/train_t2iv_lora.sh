@@ -21,8 +21,8 @@ accelerate launch --mixed_precision="bf16" scripts/train_t2iv_lora.py \
   --video_repeat=1 \
   --gradient_accumulation_steps=1 \
   --dataloader_num_workers=4 \
-  --num_train_epochs=100 \
-  --checkpointing_steps=100 \
+  --num_train_epochs=10 \
+  --checkpointing_steps=10 \
   --learning_rate=1e-04 \
   --seed=42 \
   --low_vram \
