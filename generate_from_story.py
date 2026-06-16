@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import re
@@ -288,11 +289,34 @@ def main():
     concat_videos_ffmpeg(clip_paths, final_path)
     print(f"[INFO] Final video saved: {final_path}")
 
+    scenes_meta = os.path.join(OUTPUT_DIR, "_scenes.json")
+    with open(scenes_meta, "w", encoding="utf-8") as f:
+        json.dump(scenes, f, ensure_ascii=False, indent=2)
+    print(f"[INFO] Scene metadata saved: {scenes_meta}")
+
     total_frames = sum(s.get("video_length", VIDEO_LENGTH) for s in scenes)
     total_seconds = total_frames / FPS
     print(f"[INFO] Total: {len(scenes)} scenes, {total_frames} frames, ~{total_seconds:.1f}s at {FPS}fps")
     print(f"[INFO] Assets saved in: {ASSETS_DIR}/")
     print(f"[INFO] Individual clips: {OUTPUT_DIR}/")
+
+    # === Post-processing: subtitles + TTS voiceover + BGM ===
+    print(f"\n{'='*60}")
+    print(f"[PostProcess] Adding subtitles, TTS voiceover, and BGM...")
+
+    try:
+        from post_process import process_video
+        bgm_path = os.path.join(PROJECT_ROOT, "assets", "bgm.mp3")
+        if not os.path.exists(bgm_path):
+            bgm_path = None
+            print("[PostProcess] No bgm.mp3 found in assets/, skipping BGM")
+
+        final_with_audio = os.path.join(OUTPUT_DIR, "final_video_with_audio.mp4")
+        asyncio.run(process_video(final_path, scenes, final_with_audio, fps=FPS, bgm_path=bgm_path))
+        print(f"[PostProcess] Done! Final video with audio: {final_with_audio}")
+    except Exception as e:
+        print(f"[PostProcess] Error: {e}")
+        print("[PostProcess] You can manually run: python post_process.py output/final_video.mp4")
 
 if __name__ == "__main__":
     main()
